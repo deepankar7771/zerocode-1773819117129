@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farewell to Our Shining Stars!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Pacifico&family=Roboto+Slab:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4CAF50; /* Green */
+            --secondary-color: #FFC107; /* Amber */
+            --accent-color: #9C27B0; /* Purple */
+            --background-color: #f3e5f5; /* Light Purple */
+            --text-color-dark: #333;
+            --text-color-light: #fff;
+            --card-background: #ffffff;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-color-light);
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 10px var(--shadow-color);
+        }
+
+        header h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5em;
+            margin: 0;
+            animation: float 3s ease-in-out infinite;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.4em;
+            margin-top: 15px;
+            font-weight: 300;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        .section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        #welcome {
+            background-color: var(--card-background);
+            margin: -40px 20px 40px 20px; /* Overlap header */
+            border-radius: 15px;
+            box-shadow: 0 8px 20px var(--shadow-color);
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        #welcome h2 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2.5em;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        #welcome p {
+            font-size: 1.2em;
+        }
+
+        #events {
+            background-color: var(--background-color);
+        }
+
+        #events h2 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+        }
+
+        .event-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .event-card {
+            background-color: var(--card-background);
+            border-radius: 10px;
+            padding: 30px;
+            width: 300px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid var(--secondary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px var(--shadow-color);
+        }
+
+        .event-card h3 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 1.8em;
+            color: var(--accent-color);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .event-card p {
+            font-size: 1em;
+            color: var(--text-color-dark);
+        }
+
+        #gallery {
+            background-color: var(--card-background);
+        }
+
+        #gallery h2 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2.5em;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px var(--shadow-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .photo-item img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+
+        #messages {
+            background-color: var(--background-color);
+        }
+
+        #messages h2 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2.5em;
+            color: var(--accent-color);
+            margin-bottom: 40px;
+        }
+
+        .message-form {
+            background-color: var(--card-background);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .message-form label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: var(--text-color-dark);
+        }
+
+        .message-form input[type="text"],
+        .message-form textarea {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1em;
+        }
+
+        .message-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .message-form button {
+            background-color: var(--primary-color);
+            color: var(--text-color-light);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            display: block;
+            width: 100%;
+        }
+
+        .message-form button:hover {
+            background-color: #388E3C; /* Darker Green */
+            transform: translateY(-3px);
+        }
+
+        .submitted-message {
+            background-color: var(--card-background);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px var(--shadow-color);
+            text-align: left;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .submitted-message p {
+            margin: 0 0 10px 0;
+            font-style: italic;
+        }
+
+        .submitted-message strong {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            color: var(--text-color-light);
+            padding: 30px 0;
+            text-align: center;
+            margin-top: auto; /* Pushes footer to the bottom */
+            box-shadow: 0 -4px 10px var(--shadow-color);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 1.1em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.8em;
+            }
+            header p {
+                font-size: 1.1em;
+            }
+            #welcome h2 {
+                font-size: 2em;
+            }
+            .section {
+                padding: 40px 0;
+            }
+            .event-card {
+                width: 85%;
+                margin: 0 auto;
+            }
+            .photo-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            .message-form {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 2em;
+            }
+            header p {
+                font-size: 1em;
+            }
+            #welcome h2 {
+                font-size: 1.8em;
+            }
+            .section {
+                padding: 30px 0;
+            }
+            .event-cards {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .event-card {
+                width: 90%;
+            }
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+            .message-form input[type="text"],
+            .message-form textarea {
+                width: calc(100% - 15px);
+                padding: 10px;
+            }
+            .message-form button {
+                padding: 12px 20px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>So Long, Farewell, Auf Wiedersehen, Goodbye!</h1>
+            <p>Celebrating the incredible journey of our graduating seniors!</p>
+        </div>
+    </header>
+
+    <section id="welcome" class="section">
+        <div class="container">
+            <h2>A Heartfelt Farewell</h2>
+            <p>To our brilliant seniors, as you prepare to embark on your next adventures, know that you leave behind a legacy of inspiration, hard work, and unforgettable memories. This page is a small token of our immense gratitude and best wishes for your bright futures.</p>
+            <p>Thank you for everything!</p>
+        </div>
+    </section>
+
+    <section id="events" class="section">
+        <div class="container">
+            <h2>Memorable Moments & Future Adventures</h2>
+            <div class="event-cards">
+                <div class="event-card">
+                    <h3>Graduation Ceremony</h3>
+                    <p>A formal occasion to celebrate your academic achievements and officially mark the end of an era. Let's give you a standing ovation!</p>
+                </div>
+                <div class="event-card">
+                    <h3>Farewell Gala</h3>
+                    <p>An evening of elegance, laughter, and dancing. A chance to savor the last moments together before the grand send-off.</p>
+                </div>
+                <div class="event-card">
+                    <h3>Alumni Network</h3>
+                    <p>You're now part of an exclusive club! Stay connected, share your triumphs, and always remember the bonds forged here.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+        <div class="container">
+            <h2>A Glimpse of Your Journey</h2>
+            <div class="photo-grid">
+                <div class="photo-item"><img src="https://via.placeholder.com/300x220/FFCDD2/757575?text=Class+Photo" alt="Class Photo"></div>
+                <div class="photo-item"><img src="https://via.placeholder.com/300x220/C8E6C9/757575?text=Event+Fun" alt="Event Fun"></div>
+                <div class="photo-item"><img src="https://via.placeholder.com/300x220/B3E5FC/757575?text=Campus+Life" alt="Campus Life"></div>
+                <div class="photo-item"><img src="https://via.placeholder.com/300x220/FFF9C4/757575?text=Group+Activity" alt="Group Activity"></div>
+                <div class="photo-item"><img src="https://via.placeholder.com/300x220/D1C4E9/757575?text=Graduation+Day" alt="Graduation Day"></div>
+                <div class="photo-item"><img src="https://via.placeholder.com/300x220/FFCCBC/757575?text=Friendship" alt="Friendship"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="messages" class="section">
+        <div class="container">
+            <h2>Leave a Message of Best Wishes</h2>
+            <p>Share your favorite memory, a word of advice, or simply your warmest wishes for our graduating seniors!</p>
+            <div class="message-form">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+                <label for="message">Your Message:</label>
+                <textarea id="message" name="message" placeholder="Write your heartfelt message here..." required></textarea>
+
+                <button id="submitMessageBtn">Send Wishes</button>
+            </div>
+
+            <div id="messagesContainer" class="container" style="margin-top: 40px; max-width: 700px;">
+                <h3 style="color: var(--primary-color); margin-bottom: 20px; font-size: 2em; font-family: 'Roboto Slab', serif;">Words from Our Community:</h3>
+                <!-- Messages will be added here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Farewell Committee. Wishing all our seniors the very best!</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('submitMessageBtn').addEventListener('click', function() {
+            const nameInput = document.getElementById('name');
+            const messageInput = document.getElementById('message');
+            const messagesContainer = document.getElementById('messagesContainer');
+
+            const userName = nameInput.value.trim();
+            const userMessage = messageInput.value.trim();
+
+            if (userName && userMessage) {
+                const newMessageDiv = document.createElement('div');
+                newMessageDiv.classList.add('submitted-message');
+
+                const messageText = document.createElement('p');
+                messageText.textContent = `"${userMessage}"`;
+
+                const senderInfo = document.createElement('strong');
+                sender
